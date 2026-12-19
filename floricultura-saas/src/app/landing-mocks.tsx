@@ -167,3 +167,54 @@ export function SelectionMock() {
     </div>
   );
 }
+
+/** Tela do montador de buquê na vitrine (plano Profissional): abas, buquê montado, embrulho e valor estimado. */
+export function BouquetBuilderMock() {
+  const papers: [string, string, boolean?][] = [["Kraft", "#c9a27a", true], ["Rosé", "#f4c6d4"], ["Branco", "#f5f2ee"], ["Preto", "#1c1917"]];
+  const ribbons: [string, string, boolean?][] = [["Pink", "#c2185b", true], ["Dourado", "#c8a24a"], ["Verde", "#5b7f4a"]];
+  return (
+    <div className="relative mx-auto w-full max-w-[19rem]">
+      <div className="overflow-hidden rounded-[2.2rem] border-[7px] border-stone-900 bg-[#faf8f6] shadow-[0_40px_90px_-40px_rgb(157_23_77/0.55)]">
+        <div className="px-4 pt-5">
+          <p className="flex items-center gap-1 text-[11px] text-stone-500"><Store className="h-3 w-3" aria-hidden="true" /> Flores do Verão</p>
+          <p className="mt-0.5 text-lg font-semibold tracking-tight text-stone-900">Monte seu buquê</p>
+        </div>
+        <div className="mx-4 mt-3 grid place-items-center rounded-2xl bg-brand-50/70 py-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/landing/montador-buque.webp" alt="Buquê montado pelo cliente: rosas, girassóis e papel kraft" width={244} height={310} className="h-40 w-auto" />
+        </div>
+        <div className="mx-4 mt-3 flex gap-1 rounded-xl bg-white p-1 text-[11px] font-medium ring-1 ring-stone-200">
+          {["Flores", "Embrulho", "Acabamento"].map((t, i) => (
+            <span key={t} className={`flex-1 rounded-lg py-1.5 text-center ${i === 1 ? "bg-brand-600 text-[#fff] shadow" : "text-stone-500"}`}>{t}</span>
+          ))}
+        </div>
+        <div className="space-y-2.5 px-4 pt-3">
+          {([["Papel", papers], ["Laço", ribbons]] as const).map(([title, list]) => (
+            <div key={title}>
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-500">{title}</p>
+              <div className="mt-1 flex gap-2">
+                {list.map(([name, color, on]) => (
+                  <span key={name} title={name} className={`h-6 w-6 rounded-full ring-1 ring-stone-200 ${on ? "ring-2 ring-brand-500 ring-offset-2" : ""}`} style={{ background: color }} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex items-center gap-2 border-t border-stone-200/80 bg-white px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-[10px] text-stone-500">13 flores · kraft · laço pink</p>
+            <p className="text-base font-semibold tabular-nums text-stone-900">R$ 159,90 <span className="text-[10px] font-normal text-stone-500">estimado</span></p>
+          </div>
+          <span className="btn-primary ml-auto rounded-lg px-3 py-2 text-[11px] font-semibold">Revisar pedido</span>
+        </div>
+      </div>
+      {/* mensagem que chega no WhatsApp da loja */}
+      <div className="relative -mt-3 ml-auto mr-[-0.5rem] w-52 sm:absolute sm:-bottom-16 sm:-right-12 sm:mt-0 sm:w-48 rounded-2xl rounded-br-sm bg-[#dcf8c6] p-3 text-[11px] leading-snug text-stone-800 shadow-xl ring-1 ring-black/5 sm:-right-10">
+        <p className="font-semibold">Olá! Montei meu buquê:</p>
+        <p className="mt-0.5">6 rosas · 4 girassóis · 3 lisianthus</p>
+        <p>Papel kraft · laço pink</p>
+        <p className="mt-1 font-semibold text-brand-700">Total estimado: R$ 159,90</p>
+      </div>
+    </div>
+  );
+}

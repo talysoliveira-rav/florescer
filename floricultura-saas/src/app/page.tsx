@@ -35,6 +35,7 @@ import {
   BoardMock,
   HeroMock,
   PerishMock,
+  BouquetBuilderMock,
   SelectionMock,
   ShoppingMock,
 } from "./landing-mocks"
@@ -245,6 +246,14 @@ const EXTRA_FEATURES = [
     text: "Faturamento, canais de venda, produtos mais vendidos e perdas.",
   },
 ]
+
+const PRO_PLAN = PLANS.find((p) => p.key === "profissional")!
+
+const MONTADOR_STEPS = [
+  ["Escolhe as flores", "Rosas, girassóis, folhagens: o cliente toca e vê o buquê tomar forma na tela."],
+  ["Escolhe papel, laço e acabamento", "As cores e os acompanhamentos que a sua loja oferece, do jeito que você cadastrou."],
+  ["Vê o valor e pede no WhatsApp", "O preço aparece na hora e o pedido chega pronto na sua conversa, sem vai e volta."],
+] as const
 
 const VITRINE_FEATURES = [
   ["Seleções personalizadas", "“O que vocês têm até R$ 150?” Mande um link só com 3 opções."],
@@ -519,6 +528,65 @@ export default function Home() {
 
             <div data-aos="soft-zoom" data-aos-delay="120" className="min-w-0">
               <TiltCard max={4}><SelectionMock /></TiltCard>
+            </div>
+          </div>
+        </section>
+
+        {/* Montador de buquê (Profissional) */}
+        <section id="montador" className="relative isolate scroll-mt-24 overflow-hidden py-16 sm:py-20 lg:py-24">
+          <Parallax speed={0.2} className="pointer-events-none absolute -right-16 top-10 -z-10">
+            <Lily className="h-56 w-56 text-brand-500/10 sm:h-72 sm:w-72" strokeWidth={1} />
+          </Parallax>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
+            <div data-aos="soft-zoom" className="order-2 min-w-0 sm:pb-16 lg:order-1">
+              <TiltCard max={4}><BouquetBuilderMock /></TiltCard>
+            </div>
+
+            <div data-aos="soft-up" className="order-1 lg:order-2">
+              <p className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-200">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Novo no plano Profissional
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-4xl">
+                Seu cliente monta o buquê. Você só produz.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-stone-600 sm:text-base">
+                Chega de vinte mensagens para fechar um buquê sob medida. Na sua
+                vitrine, o cliente monta o buquê sozinho e você recebe o pedido
+                completo no WhatsApp.
+              </p>
+
+              <ol className="mt-6 space-y-3">
+                {MONTADOR_STEPS.map(([title, text], index) => (
+                  <li key={title} data-aos="soft-up" data-aos-delay={index * 70} className="surface flex min-w-0 gap-3 rounded-2xl border p-4">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[image:var(--rose-gradient)] text-sm font-semibold text-white">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-stone-900">{title}</span>
+                      <span className="mt-0.5 block text-sm leading-relaxed text-stone-600">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <CheckoutButton
+                  plan={PRO_PLAN.key}
+                  planName={PRO_PLAN.name}
+                  price={PRO_PLAN.price}
+                  checkoutUrl={PRO_PLAN.checkoutUrl!}
+                  features={PRO_PLAN.features}
+                  className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 hover:shadow-lg active:scale-[0.98]"
+                >
+                  Quero o montador no Profissional
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </CheckoutButton>
+                <p className="text-xs leading-relaxed text-stone-500">
+                  Profissional por {brl(PRO_PLAN.price!)}/mês ·{" "}
+                  <br className="hidden sm:block" />Garantia de 7 dias · sem fidelidade
+                </p>
+              </div>
             </div>
           </div>
         </section>
