@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
-import type { ReactNode } from "react"
 import Link from "next/link"
 import { LandingTracking, MetaPixel, TrackedLink } from "@/components/meta-pixel"
 import { CheckoutButton } from "@/components/checkout-button"
+import { DiagnosticoButton } from "@/components/diagnostico-button"
 import {
   ArrowRight,
+  CalendarCheck,
   CalendarHeart,
   Check,
   ClipboardList,
@@ -77,27 +78,8 @@ function WhatsIcon({ className = "h-4 w-4" }: { className?: string }) {
   )
 }
 
-function CtaWhats({
-  children,
-  href = WA_DEMO,
-  className = "",
-}: {
-  children: ReactNode
-  href?: string
-  className?: string
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none ${className}`}
-    >
-      <WhatsIcon />
-      {children}
-    </a>
-  )
-}
+const CTA_PRIMARY =
+  "btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 hover:shadow-lg active:scale-[0.98] motion-reduce:transition-none"
 
 function SectionTitle({
   eyebrow,
@@ -333,10 +315,11 @@ export default function Home() {
             >
               Entrar
             </Link>
-            <CtaWhats className="px-3.5 py-2.5 text-xs sm:text-sm">
-              <span className="sm:hidden">WhatsApp</span>
-              <span className="hidden sm:inline">Falar no WhatsApp</span>
-            </CtaWhats>
+            <DiagnosticoButton source="topo" className={`${CTA_PRIMARY} px-3.5 py-2.5 text-xs sm:text-sm`}>
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              <span className="sm:hidden">Diagnóstico grátis</span>
+              <span className="hidden sm:inline">Agendar diagnóstico grátis</span>
+            </DiagnosticoButton>
           </div>
         </div>
       </ScrollHeader>
@@ -367,9 +350,10 @@ export default function Home() {
 
               <HeroItem className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <Magnetic className="w-full sm:w-auto">
-                  <CtaWhats className="w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base">
-                    Quero conhecer o Florescer
-                  </CtaWhats>
+                  <DiagnosticoButton source="hero" className={`${CTA_PRIMARY} w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base`}>
+                    <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                    Agendar diagnóstico gratuito
+                  </DiagnosticoButton>
                 </Magnetic>
                 <a
                   href="#planos"
@@ -382,7 +366,7 @@ export default function Home() {
 
               <HeroItem>
                 <p className="mt-4 text-sm text-stone-500">
-                  A partir de <strong className="font-semibold text-stone-900">R$ 97/mês</strong> · sem fidelidade · suporte humano no WhatsApp
+                  <strong className="font-semibold text-stone-900">30 minutos, sem compromisso:</strong> descubra quanto sua loja perde em flores e veja o sistema com os seus produtos.
                 </p>
               </HeroItem>
 
@@ -571,20 +555,13 @@ export default function Home() {
               </ol>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <CheckoutButton
-                  plan={PRO_PLAN.key}
-                  planName={PRO_PLAN.name}
-                  price={PRO_PLAN.price}
-                  checkoutUrl={PRO_PLAN.checkoutUrl!}
-                  features={PRO_PLAN.features}
-                  className="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 hover:shadow-lg active:scale-[0.98]"
-                >
-                  Quero o montador no Profissional
+                <DiagnosticoButton source="montador" className={CTA_PRIMARY}>
+                  Quero ver o montador na minha loja
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </CheckoutButton>
+                </DiagnosticoButton>
                 <p className="text-xs leading-relaxed text-stone-500">
-                  Profissional por {brl(PRO_PLAN.price!)}/mês ·{" "}
-                  <br className="hidden sm:block" />Garantia de 7 dias · sem fidelidade
+                  Mostramos no diagnóstico gratuito ·{" "}
+                  <br className="hidden sm:block" />Plano Profissional, {brl(PRO_PLAN.price!)}/mês
                 </p>
               </div>
             </div>
@@ -634,7 +611,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Planos"
               title="Escolha o momento da sua floricultura"
-              text="Mensalidade sem fidelidade. Cancele quando quiser. Suporte humano no WhatsApp, com resposta em até 2h no horário comercial."
+              text="Não sabe qual escolher? No diagnóstico gratuito a gente indica o plano certo para a sua loja. Sem fidelidade, com garantia de 7 dias."
             />
 
             <div className="mt-10 grid items-stretch gap-4 sm:mt-14 sm:gap-5 lg:grid-cols-3">
@@ -693,20 +670,17 @@ export default function Home() {
                   </ul>
 
                   {plan.checkoutUrl ? (
-                    <CheckoutButton
-                      plan={plan.key}
-                      planName={plan.name}
-                      price={plan.price}
-                      checkoutUrl={plan.checkoutUrl}
-                      features={plan.features}
+                    <DiagnosticoButton
+                      source={`planos-${plan.key}`}
                       className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98] ${
                       plan.highlight
                         ? "btn-primary"
                         : "border border-stone-200 bg-white text-stone-800 hover:border-brand-200 hover:text-brand-700"
                     }`}
                     >
-                      {`Assinar o ${plan.name}`}
-                    </CheckoutButton>
+                      <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                      Agendar diagnóstico gratuito
+                    </DiagnosticoButton>
                   ) : (
                   <TrackedLink
                     event="Contact"
@@ -729,14 +703,16 @@ export default function Home() {
                   </TrackedLink>
                   )}
                   {plan.checkoutUrl && (
-                    <a
-                      href={waLink(`Olá! Tenho uma dúvida sobre o plano ${plan.name} do Florescer.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-medium text-stone-500 hover:text-brand-700"
+                    <CheckoutButton
+                      plan={plan.key}
+                      planName={plan.name}
+                      price={plan.price}
+                      checkoutUrl={plan.checkoutUrl}
+                      features={plan.features}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-1 text-sm font-medium text-stone-500 underline-offset-4 hover:text-brand-700 hover:underline"
                     >
-                      <WhatsIcon /> Tirar dúvida no WhatsApp
-                    </a>
+                      Prefere assinar direto?
+                    </CheckoutButton>
                   )}
                   {plan.checkoutUrl && <p className="mt-2 text-center text-xs text-stone-400">Garantia de 7 dias · sem fidelidade · suporte humano</p>}
                 </div>
@@ -793,18 +769,16 @@ export default function Home() {
               Vamos fazer sua floricultura florescer?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              Conte como funciona sua loja hoje. A gente mostra o Florescer
-              funcionando com o seu catálogo.
+              Em 30 minutos, de graça: a conta de quanto sua loja perde em
+              flores e o Florescer funcionando com os seus produtos.
             </p>
-            <a
-              href={WA_DEMO}
-              target="_blank"
-              rel="noopener noreferrer"
+            <DiagnosticoButton
+              source="final"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 shadow-sm transition duration-200 hover:shadow-lg active:scale-[0.98] sm:mt-8 sm:w-auto sm:text-base"
             >
-              <WhatsIcon className="h-5 w-5" />
-              Falar no WhatsApp
-            </a>
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" />
+              Agendar meu diagnóstico
+            </DiagnosticoButton>
           </div>
           </ScaleOnScroll>
         </section>
