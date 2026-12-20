@@ -131,7 +131,7 @@ export function CheckoutButton({ plan, planName, price, checkoutUrl, features = 
 }
 
 /** Tela cheia, renderizada no <body> (cartões com transform prendiam o modal dentro deles). Trava a rolagem e fecha com Esc. */
-function CheckoutOverlay({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+export function CheckoutOverlay({ open, onClose, children, labelledBy = "checkout-title" }: { open: boolean; onClose: () => void; children: ReactNode; labelledBy?: string }) {
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => setMounted(true), []);
@@ -150,7 +150,7 @@ function CheckoutOverlay({ open, onClose, children }: { open: boolean; onClose: 
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="checkout-title"
+          aria-labelledby={labelledBy}
           className="fixed inset-0 z-[100] overflow-y-auto bg-white"
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}

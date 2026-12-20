@@ -15,6 +15,8 @@ export const RAVOPERO = {
   stages: {
     novoLead: process.env.RAVOPERO_STAGE_NOVO_LEAD ?? "a0441455-97ba-4ea9-9149-578a050de264",
     checkout: process.env.RAVOPERO_STAGE_CHECKOUT ?? "927a69e6-4efb-4658-a8cd-41293fc936b3",
+    /** "Diagnóstico agendado": sem a env, o lead cai em Novo lead. */
+    diagnostico: process.env.RAVOPERO_STAGE_DIAGNOSTICO ?? process.env.RAVOPERO_STAGE_NOVO_LEAD ?? "a0441455-97ba-4ea9-9149-578a050de264",
     assinante: process.env.RAVOPERO_STAGE_ASSINANTE ?? "64f6f2b0-0feb-4ea1-9e56-74c165bb9965",
   },
 };
