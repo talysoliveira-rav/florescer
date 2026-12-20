@@ -5,7 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Boxes, CalendarHeart, ChartColumn, ClipboardList, Columns3, Flower2, House, Menu, Moon, PanelLeftClose, PanelLeftOpen,
-  Settings, Sun, Truck, Users, X, type LucideIcon,
+  Settings, Sun, Truck, Users, X, Repeat, type LucideIcon,
 } from "lucide-react";
 import { FLOWER_BY_SECTION } from "./flowers";
 
@@ -33,6 +33,7 @@ const GROUPS: { label?: string; items: Item[] }[] = [
   {
     label: "Gestão",
     items: [
+      { href: "/app/clube", label: "Clube de Flores", icon: Repeat },
       { href: "/app/relatorios", label: "Relatórios", icon: ChartColumn },
       { href: "/app/configuracoes", label: "Configurações", icon: Settings },
     ],

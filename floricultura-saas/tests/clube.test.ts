@@ -48,3 +48,20 @@ test("capacidade baixa gera alerta", () => {
   const p = evaluatePlans(plansFromAnswer(25), i);
   assert.ok(alerts(p, project(p, provavel, i), provavel, i).some((x) => x.id === "capacity"));
 });
+
+import { EMPTY, inputsOf, normalize } from "../src/lib/clube/state.ts";
+
+test("responder 'Não sei' em tudo usa os padrões", () => {
+  const s = normalize({ ...EMPTY, answers: { revenue: 99 }, unknown: ["revenue", "customers", "bouquetFlowerCost", "shipping", "capacity"] });
+  assert.deepEqual(inputsOf(s), DEFAULTS);
+});
+
+test("estado vindo de fora é saneado", () => {
+  const s = normalize({ view: "x", step: 99, answers: { revenue: -5, customers: "1" }, unknown: ["hack"], plans: [{ name: "<b>", deliveries: 500, price: -1 }] });
+  assert.equal(s.view, "intro");
+  assert.equal(s.step, 4);
+  assert.deepEqual(s.answers, {});
+  assert.deepEqual(s.unknown, []);
+  assert.equal(s.plans![0].name, "b");
+  assert.equal(s.plans![0].price, null);
+});
