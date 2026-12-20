@@ -192,3 +192,42 @@ export function Sparkline({ data, height = 40 }: { data: number[]; height?: numb
     </div>
   );
 }
+
+/** Cenários lado a lado (ex.: Clube de Flores). O cenário escolhido fica forte; os outros, tracejados. */
+export function ScenarioLines({
+  data,
+  series,
+  selected,
+  height = 220,
+  label,
+}: {
+  data: Record<string, number | string>[];
+  series: { key: string; name: string }[];
+  selected: string;
+  height?: number;
+  label: string;
+}) {
+  const names = Object.fromEntries(series.map((s) => [s.key, s.name]));
+  return (
+    <div style={{ height }} role="img" aria-label={label}>
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+          <CartesianGrid vertical={false} stroke="var(--color-stone-200)" strokeDasharray="3 4" />
+          <XAxis dataKey="label" tick={AXIS} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={16} />
+          <YAxis tick={AXIS} tickLine={false} axisLine={false} width={64} tickFormatter={(v: number) => short(v, "money")} allowDecimals={false} />
+          <Tooltip
+            cursor={{ stroke: "var(--color-stone-300)", strokeDasharray: "3 3" }}
+            content={(p) => <GlassTooltip {...p} format="money" names={names} />}
+          />
+          {series.map((s) => {
+            const on = s.key === selected;
+            return (
+              <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} dot={false} isAnimationActive={false}
+                stroke={on ? "var(--chart-1)" : "var(--color-stone-400)"} strokeWidth={on ? 2.5 : 1.25} strokeDasharray={on ? undefined : "4 4"} />
+            );
+          })}
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
