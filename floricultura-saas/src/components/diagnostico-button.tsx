@@ -117,16 +117,7 @@ export function DiagnosticoButton({ source, className, children }: { source: str
                 <label className="block text-sm font-medium text-stone-700">E-mail
                   <input name="email" type="email" required maxLength={120} autoComplete="email" className={`mt-1.5 ${input}`} />
                 </label>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="block text-sm font-medium text-stone-700">Pedidos por semana
-                    <select name="orders" defaultValue="" className={`mt-1.5 ${input}`}>
-                      <option value="" disabled>Escolha</option>
-                      <option>Até 20</option>
-                      <option>20 a 50</option>
-                      <option>50 a 100</option>
-                      <option>Mais de 100</option>
-                    </select>
-                  </label>
+                <div>
                   <label className="block text-sm font-medium text-stone-700">Melhor horário
                     <select name="period" defaultValue="" className={`mt-1.5 ${input}`}>
                       <option value="" disabled>Escolha</option>
