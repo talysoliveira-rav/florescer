@@ -229,7 +229,6 @@ const EXTRA_FEATURES = [
   },
 ]
 
-const PRO_PLAN = PLANS.find((p) => p.key === "profissional")!
 
 const MONTADOR_STEPS = [
   ["Escolhe as flores", "Rosas, girassóis, folhagens: o cliente toca e vê o buquê tomar forma na tela."],
@@ -317,8 +316,8 @@ export default function Home() {
             </Link>
             <DiagnosticoButton source="topo" className={`${CTA_PRIMARY} px-3.5 py-2.5 text-xs sm:text-sm`}>
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-              <span className="sm:hidden">Diagnóstico grátis</span>
-              <span className="hidden sm:inline">Agendar diagnóstico grátis</span>
+              <span className="sm:hidden">Demonstração grátis</span>
+              <span className="hidden sm:inline">Agendar demonstração grátis</span>
             </DiagnosticoButton>
           </div>
         </div>
@@ -352,7 +351,7 @@ export default function Home() {
                 <Magnetic className="w-full sm:w-auto">
                   <DiagnosticoButton source="hero" className={`${CTA_PRIMARY} w-full px-6 py-3.5 text-sm sm:w-auto sm:text-base`}>
                     <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                    Agendar diagnóstico gratuito
+                    Agendar demonstração gratuita
                   </DiagnosticoButton>
                 </Magnetic>
                 <a
@@ -366,7 +365,7 @@ export default function Home() {
 
               <HeroItem>
                 <p className="mt-4 text-sm text-stone-500">
-                  <strong className="font-semibold text-stone-900">30 minutos, sem compromisso:</strong> descubra quanto sua loja perde em flores e veja o sistema com os seus produtos.
+                  <strong className="font-semibold text-stone-900">30 minutos, sem compromisso:</strong> veja o sistema funcionando com os seus produtos e descubra quanto sua loja perde em flores.
                 </p>
               </HeroItem>
 
@@ -560,8 +559,8 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </DiagnosticoButton>
                 <p className="text-xs leading-relaxed text-stone-500">
-                  Mostramos no diagnóstico gratuito ·{" "}
-                  <br className="hidden sm:block" />Plano Profissional, {brl(PRO_PLAN.price!)}/mês
+                  Mostramos na demonstração gratuita ·{" "}
+                  <br className="hidden sm:block" />Recurso do plano Profissional
                 </p>
               </div>
             </div>
@@ -611,7 +610,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Planos"
               title="Escolha o momento da sua floricultura"
-              text="Não sabe qual escolher? No diagnóstico gratuito a gente indica o plano certo para a sua loja. Sem fidelidade, com garantia de 7 dias."
+              text="Comece pelo Essencial ou agende uma demonstração gratuita: a gente vê como sua loja funciona e indica o plano certo. Sem fidelidade, com garantia de 7 dias."
             />
 
             <div className="mt-10 grid items-stretch gap-4 sm:mt-14 sm:gap-5 lg:grid-cols-3">
@@ -636,13 +635,22 @@ export default function Home() {
                   <h3 className="text-lg font-semibold text-stone-900">{plan.name}</h3>
                   <p className="mt-1 text-sm text-stone-500">{plan.tagline}</p>
 
-                  {plan.price != null ? (
+                  {plan.key === "essencial" && plan.price != null ? (
                     <p className="mt-5 flex items-end gap-1">
                       <span className="text-4xl font-semibold tracking-tight text-stone-900">
                         {brl(plan.price)}
                       </span>
                       <span className="pb-1 text-sm text-stone-500">/mês</span>
                     </p>
+                  ) : plan.price != null ? (
+                    <>
+                      <p className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-3xl">
+                        Valor na demonstração
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                        Mostramos o sistema com os seus produtos e indicamos o plano certo
+                      </p>
+                    </>
                   ) : (
                     <>
                       <p className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-3xl">
@@ -679,7 +687,7 @@ export default function Home() {
                     }`}
                     >
                       <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                      Agendar diagnóstico gratuito
+                      Agendar demonstração gratuita
                     </DiagnosticoButton>
                   ) : (
                   <TrackedLink
@@ -702,7 +710,7 @@ export default function Home() {
                     {plan.price != null ? `Quero o ${plan.name}` : "Falar com um especialista"}
                   </TrackedLink>
                   )}
-                  {plan.checkoutUrl && (
+                  {plan.checkoutUrl && plan.key === "essencial" && (
                     <CheckoutButton
                       plan={plan.key}
                       planName={plan.name}
@@ -711,7 +719,7 @@ export default function Home() {
                       features={plan.features}
                       className="mt-3 inline-flex w-full items-center justify-center gap-1 text-sm font-medium text-stone-500 underline-offset-4 hover:text-brand-700 hover:underline"
                     >
-                      Prefere assinar direto?
+                      Prefere assinar o Essencial direto?
                     </CheckoutButton>
                   )}
                   {plan.checkoutUrl && <p className="mt-2 text-center text-xs text-stone-400">Garantia de 7 dias · sem fidelidade · suporte humano</p>}
@@ -769,15 +777,15 @@ export default function Home() {
               Vamos fazer sua floricultura florescer?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
-              Em 30 minutos, de graça: a conta de quanto sua loja perde em
-              flores e o Florescer funcionando com os seus produtos.
+              Em 30 minutos, de graça: o Florescer funcionando com os seus
+              produtos e a conta de quanto sua loja perde em flores.
             </p>
             <DiagnosticoButton
               source="final"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 shadow-sm transition duration-200 hover:shadow-lg active:scale-[0.98] sm:mt-8 sm:w-auto sm:text-base"
             >
               <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-              Agendar meu diagnóstico
+              Agendar minha demonstração
             </DiagnosticoButton>
           </div>
           </ScaleOnScroll>

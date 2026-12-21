@@ -9,14 +9,14 @@ import { fbpCookie, storedAttribution, track } from "@/components/meta-pixel";
 import { waLink } from "@/lib/plans";
 
 /**
- * Botão "Agendar diagnóstico gratuito": abre um formulário curto, grava o lead
+ * Botão "Agendar demonstração gratuita": abre um formulário curto, grava o lead
  * (RavOpero + evento Lead) e leva ao WhatsApp com a mensagem pronta para combinar o horário.
  * Se a API falhar, o visitante segue para o WhatsApp do mesmo jeito.
  */
 const GANHOS = [
+  "O Florescer funcionando com os seus próprios produtos",
   "A conta de quanto sua loja perde em flores por mês, em reais",
   "Onde seus pedidos se perdem hoje (WhatsApp, caderno, datas fortes)",
-  "O Florescer funcionando com os seus próprios produtos",
 ];
 
 const PASSOS: [string, string][] = [
@@ -38,7 +38,7 @@ export function DiagnosticoButton({ source, className, children }: { source: str
     const eventId = `lead-${crypto.randomUUID()}`;
     track("Lead", { content_name: "diagnostico", content_category: source }, eventId);
     const name = get("name");
-    let url = waLink(`Olá! Sou ${name}${get("shop") ? `, da ${get("shop")}` : ""}. Quero agendar meu diagnóstico gratuito da floricultura.`);
+    let url = waLink(`Olá! Sou ${name}${get("shop") ? `, da ${get("shop")}` : ""}. Quero agendar minha demonstração gratuita do Florescer.`);
     try {
       const res = await fetch("/api/diagnostico", {
         method: "POST",
@@ -66,9 +66,9 @@ export function DiagnosticoButton({ source, className, children }: { source: str
         <div className="grid min-h-full lg:h-dvh lg:grid-cols-[1.1fr_0.9fr] lg:overflow-hidden">
           {/* Lado esquerdo: o que a pessoa leva */}
           <section className="relative hidden overflow-hidden bg-[radial-gradient(70%_60%_at_20%_10%,#fde7f1,transparent_60%),radial-gradient(60%_60%_at_100%_100%,#f3e8ff,transparent_60%)] px-10 py-12 lg:flex lg:flex-col lg:justify-center xl:px-16">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Diagnóstico gratuito · 30 min</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">Demonstração gratuita · 30 min</p>
             <h2 className="mt-2 max-w-lg text-3xl font-semibold leading-tight tracking-tight text-stone-900 xl:text-4xl">
-              Descubra quanto sua floricultura perde em flores e pedidos
+              Veja o Florescer funcionando com os produtos da sua loja
             </h2>
             <p className="mt-6 text-sm font-semibold text-stone-800">Você sai da conversa com:</p>
             <ul className="mt-3 space-y-2.5">
@@ -98,7 +98,7 @@ export function DiagnosticoButton({ source, className, children }: { source: str
                 <LogoMark className="h-7 w-7" />
                 <span className="font-semibold text-stone-900">Florescer</span>
               </div>
-              <h3 id="diagnostico-title" className="mt-5 text-2xl font-semibold tracking-tight text-stone-900">Agendar diagnóstico gratuito</h3>
+              <h3 id="diagnostico-title" className="mt-5 text-2xl font-semibold tracking-tight text-stone-900">Agendar demonstração gratuita</h3>
               <p className="mt-2 text-sm text-stone-500">30 minutos com o Talys, fundador do Florescer. Depois de enviar, o WhatsApp abre para combinarmos o horário.</p>
 
               <ul className="mt-5 space-y-1.5 rounded-xl bg-brand-50/60 p-3 lg:hidden">
@@ -141,7 +141,7 @@ export function DiagnosticoButton({ source, className, children }: { source: str
                 </div>
               </div>
               <button type="submit" disabled={sending} className="btn-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[15px] font-semibold disabled:opacity-70">
-                <CalendarCheck className="h-4 w-4" aria-hidden /> {sending ? "Abrindo o WhatsApp…" : "Quero meu diagnóstico"}
+                <CalendarCheck className="h-4 w-4" aria-hidden /> {sending ? "Abrindo o WhatsApp…" : "Quero minha demonstração"}
               </button>
               <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-stone-500">
                 <li className="flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-brand-600" aria-hidden /> 30 minutos</li>

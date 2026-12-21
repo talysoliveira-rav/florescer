@@ -36,7 +36,7 @@ function limited(ip: string) {
 /** Mensagem que abre no WhatsApp do Talys para combinar o horário. */
 function diagnosticoMessage(b: { name: string; shop?: string; orders?: string; period?: string }, origin?: string) {
   const parts = [
-    `Olá! Sou ${b.name}${b.shop ? `, da ${b.shop}` : ""}. Quero agendar meu diagnóstico gratuito da floricultura.`,
+    `Olá! Sou ${b.name}${b.shop ? `, da ${b.shop}` : ""}. Quero agendar minha demonstração gratuita do Florescer.`,
     b.orders ? `Pedidos por semana: ${b.orders}.` : "",
     b.period ? `Melhor horário: ${b.period}.` : "",
     origin && origin !== "direto" ? `(ref: ${origin})` : "",
@@ -45,7 +45,7 @@ function diagnosticoMessage(b: { name: string; shop?: string; orders?: string; p
 }
 
 /**
- * Formulário "Diagnóstico gratuito": grava a origem, cria o lead em "Diagnóstico agendado"
+ * Formulário "Demonstração gratuita": grava a origem, cria o lead em "Diagnóstico agendado"
  * no RavOpero, avisa a Meta (Lead) e devolve o link do WhatsApp com a mensagem pronta.
  * Se algo falhar, o visitante segue para o WhatsApp mesmo assim.
  */
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
   }
 
   const notes = [
-    "Pediu o diagnóstico gratuito pelo site.",
+    "Pediu a demonstração gratuita pelo site.",
     body.shop ? `Floricultura/cidade: ${body.shop}.` : "",
     body.orders ? `Pedidos por semana: ${body.orders}.` : "",
     body.period ? `Melhor horário: ${body.period}.` : "",
@@ -90,7 +90,7 @@ export async function POST(req: Request) {
       email: body.email,
       phone,
       stage: "diagnostico",
-      title: `${body.name}${body.shop ? ` · ${body.shop}` : ""} · diagnóstico`,
+      title: `${body.name}${body.shop ? ` · ${body.shop}` : ""} · demonstração`,
       attribution,
       notes,
       customFields: {
