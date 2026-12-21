@@ -16,6 +16,7 @@ const Body = z.object({
   phone: z.string().trim().min(8).max(30),
   shop: z.string().trim().max(120).optional(),
   orders: z.string().trim().max(30).optional(),
+  revenue: z.string().trim().max(30).optional(),
   period: z.string().trim().max(20).optional(),
   source: z.string().trim().max(40).optional(),
   eventId: z.string().max(60).optional(),
@@ -34,10 +35,11 @@ function limited(ip: string) {
 }
 
 /** Mensagem que abre no WhatsApp do Talys para combinar o horário. */
-function diagnosticoMessage(b: { name: string; shop?: string; orders?: string; period?: string }, origin?: string) {
+function diagnosticoMessage(b: { name: string; shop?: string; orders?: string; revenue?: string; period?: string }, origin?: string) {
   const parts = [
     `Olá! Sou ${b.name}${b.shop ? `, da ${b.shop}` : ""}. Quero agendar minha demonstração gratuita do Florescer.`,
     b.orders ? `Pedidos por semana: ${b.orders}.` : "",
+    b.revenue ? `Faturamento mensal: ${b.revenue}.` : "",
     b.period ? `Melhor horário: ${b.period}.` : "",
     origin && origin !== "direto" ? `(ref: ${origin})` : "",
   ];
@@ -80,6 +82,7 @@ export async function POST(req: Request) {
     "Pediu a demonstração gratuita pelo site.",
     body.shop ? `Floricultura/cidade: ${body.shop}.` : "",
     body.orders ? `Pedidos por semana: ${body.orders}.` : "",
+    body.revenue ? `Faturamento mensal: ${body.revenue}.` : "",
     body.period ? `Melhor horário: ${body.period}.` : "",
     body.source ? `Botão: ${body.source}.` : "",
   ].filter(Boolean).join(" ");
@@ -97,6 +100,7 @@ export async function POST(req: Request) {
         plano: "diagnostico",
         ...(body.shop ? { floricultura: body.shop } : {}),
         ...(body.orders ? { pedidos_semana: body.orders } : {}),
+        ...(body.revenue ? { faturamento_mensal: body.revenue } : {}),
         ...(body.period ? { melhor_horario: body.period } : {}),
       },
     }),

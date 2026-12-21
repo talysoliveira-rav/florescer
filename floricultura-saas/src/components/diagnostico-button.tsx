@@ -45,7 +45,7 @@ export function DiagnosticoButton({ source, className, children }: { source: str
         headers: { "Content-Type": "application/json" },
         keepalive: true,
         body: JSON.stringify({
-          name, email: get("email"), phone: get("phone"), shop: get("shop"), orders: get("orders"), period: get("period"),
+          name, email: get("email"), phone: get("phone"), revenue: get("revenue"), period: get("period"),
           source, eventId, attribution: storedAttribution(), fbp: fbpCookie(),
         }),
         signal: AbortSignal.timeout(6000),
@@ -117,7 +117,16 @@ export function DiagnosticoButton({ source, className, children }: { source: str
                 <label className="block text-sm font-medium text-stone-700">E-mail
                   <input name="email" type="email" required maxLength={120} autoComplete="email" className={`mt-1.5 ${input}`} />
                 </label>
-                <div>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="block text-sm font-medium text-stone-700">Faturamento mensal
+                    <select name="revenue" defaultValue="" className={`mt-1.5 ${input}`}>
+                      <option value="" disabled>Escolha</option>
+                      <option>Até R$ 5 mil</option>
+                      <option>R$ 5 a 10 mil</option>
+                      <option>R$ 10 a 20 mil</option>
+                      <option>Acima de R$ 20 mil</option>
+                    </select>
+                  </label>
                   <label className="block text-sm font-medium text-stone-700">Melhor horário
                     <select name="period" defaultValue="" className={`mt-1.5 ${input}`}>
                       <option value="" disabled>Escolha</option>
