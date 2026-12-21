@@ -645,7 +645,7 @@ export default function Home() {
                   ) : plan.price != null ? (
                     <>
                       <p className="mt-5 text-2xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-3xl">
-                        Valor na demonstração
+                        Converse com um especialista
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-stone-500">
                         Mostramos o sistema com os seus produtos e indicamos o plano certo
