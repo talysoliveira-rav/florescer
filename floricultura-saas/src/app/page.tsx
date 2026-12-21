@@ -677,7 +677,18 @@ export default function Home() {
                     ))}
                   </ul>
 
-                  {plan.checkoutUrl ? (
+                  {plan.checkoutUrl && plan.key === "essencial" ? (
+                    <CheckoutButton
+                      plan={plan.key}
+                      planName={plan.name}
+                      price={plan.price}
+                      checkoutUrl={plan.checkoutUrl}
+                      features={plan.features}
+                      className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition duration-200 hover:border-brand-200 hover:text-brand-700 active:scale-[0.98]"
+                    >
+                      {`Assinar o ${plan.name}`}
+                    </CheckoutButton>
+                  ) : plan.checkoutUrl ? (
                     <DiagnosticoButton
                       source={`planos-${plan.key}`}
                       className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98] ${
@@ -711,16 +722,12 @@ export default function Home() {
                   </TrackedLink>
                   )}
                   {plan.checkoutUrl && plan.key === "essencial" && (
-                    <CheckoutButton
-                      plan={plan.key}
-                      planName={plan.name}
-                      price={plan.price}
-                      checkoutUrl={plan.checkoutUrl}
-                      features={plan.features}
+                    <DiagnosticoButton
+                      source="planos-essencial-link"
                       className="mt-3 inline-flex w-full items-center justify-center gap-1 text-sm font-medium text-stone-500 underline-offset-4 hover:text-brand-700 hover:underline"
                     >
-                      Prefere assinar o Essencial direto?
-                    </CheckoutButton>
+                      Prefere ver antes? Agende uma demonstração
+                    </DiagnosticoButton>
                   )}
                   {plan.checkoutUrl && <p className="mt-2 text-center text-xs text-stone-400">Garantia de 7 dias · sem fidelidade · suporte humano</p>}
                 </div>
