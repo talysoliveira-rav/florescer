@@ -117,9 +117,6 @@ export function DiagnosticoButton({ source, className, children }: { source: str
                 <label className="block text-sm font-medium text-stone-700">E-mail
                   <input name="email" type="email" required maxLength={120} autoComplete="email" className={`mt-1.5 ${input}`} />
                 </label>
-                <label className="block text-sm font-medium text-stone-700">Floricultura e cidade
-                  <input name="shop" maxLength={120} placeholder="Ex.: Flores da Vila, Curitiba" className={`mt-1.5 ${input}`} />
-                </label>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block text-sm font-medium text-stone-700">Pedidos por semana
                     <select name="orders" defaultValue="" className={`mt-1.5 ${input}`}>
