@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { attributionFromUrl, originLabel, sanitizeAttribution } from "../src/lib/attribution.ts";
+import { demoLeadNotes, demoLeadTitle } from "../src/lib/demo-lead.ts";
 import { capiPayload, hashUserData } from "../src/lib/meta-capi.ts";
 
 const sha = (v: string) => createHash("sha256").update(v).digest("hex");
@@ -48,4 +49,22 @@ test("meta: evento de compra com id para não duplicar", () => {
   assert.equal(ev.action_source, "website");
   assert.equal((ev.user_data as Record<string, unknown>).fbc, "fb.1.1.X");
   assert.deepEqual(ev.custom_data, { value: 197, currency: "BRL", content_name: "profissional" });
+});
+
+test("demonstração: título do card mostra as respostas e a campanha", () => {
+  const lead = { name: "Maria", revenue: "Até R$ 5 mil", period: "Manhã", source: "hero" };
+  assert.equal(demoLeadTitle(lead, "vendas-vitrine"), "Maria · Até R$ 5 mil · Manhã · vendas-vitrine");
+  assert.equal(demoLeadTitle({ name: "Maria", revenue: "", period: "" }, "direto"), "Maria");
+});
+
+test("demonstração: notas levam respostas e UTMs", () => {
+  const notes = demoLeadNotes(
+    { name: "Maria", revenue: "Até R$ 5 mil", period: "Manhã", source: "hero" },
+    { utm_source: "meta", utm_medium: "cpc", utm_campaign: "teste01", utm_content: "video" },
+  );
+  assert.equal(
+    notes,
+    "Pediu a demonstração gratuita pelo site. Faturamento mensal: Até R$ 5 mil. Melhor horário: Manhã. Botão: hero. Origem: fonte meta, mídia cpc, campanha teste01, conteúdo video.",
+  );
+  assert.equal(demoLeadNotes({ name: "Maria" }, {}), "Pediu a demonstração gratuita pelo site.");
 });

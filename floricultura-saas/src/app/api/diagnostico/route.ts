@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createRavoperoLead } from "@/lib/ravopero";
 import { sendCapiEvent } from "@/lib/meta-capi";
 import { originLabel, sanitizeAttribution } from "@/lib/attribution";
+import { demoLeadNotes, demoLeadTitle } from "@/lib/demo-lead";
 import { waLink } from "@/lib/plans";
 
 export const runtime = "nodejs";
@@ -78,24 +79,15 @@ export async function POST(req: Request) {
     console.error("diagnostico: falha ao gravar origem", e instanceof Error ? e.message : e);
   }
 
-  const notes = [
-    "Pediu a demonstração gratuita pelo site.",
-    body.shop ? `Floricultura/cidade: ${body.shop}.` : "",
-    body.orders ? `Pedidos por semana: ${body.orders}.` : "",
-    body.revenue ? `Faturamento mensal: ${body.revenue}.` : "",
-    body.period ? `Melhor horário: ${body.period}.` : "",
-    body.source ? `Botão: ${body.source}.` : "",
-  ].filter(Boolean).join(" ");
-
   after(() => Promise.all([
     createRavoperoLead({
       name: body.name,
       email: body.email,
       phone,
       stage: "diagnostico",
-      title: `${body.name}${body.shop ? ` · ${body.shop}` : ""} · demonstração`,
+      title: demoLeadTitle(body, origin),
       attribution,
-      notes,
+      notes: demoLeadNotes(body, attribution),
       customFields: {
         plano: "diagnostico",
         ...(body.shop ? { floricultura: body.shop } : {}),
